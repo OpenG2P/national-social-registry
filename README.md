@@ -11,8 +11,8 @@ the inverted build model the platform publishes the runnable base images and the
 |---|---|
 | `nsr-extension/` | The NSR domain package — Individual and Household registers and their sub-registers, schemas, services, seed metadata (registers, AWE policy, DCI templates) |
 | `docker/` | Thin Dockerfiles (`FROM openg2p/openg2p-registry-*` + `pip install nsr-extension`) selected at runtime by `REGISTRY_EXTENSION_MODULE` (Option C), plus NSR's sample seed JSON |
-| `helm/openg2p-nsr/` | A thin wrapper chart: pins `openg2p-registry` as a dependency and supplies the NSR values overlay (no templates) |
-| `test/sanity/` | The NSR **field-specific** sanity tests (Set 2); the harness + generic tests are inherited from the platform sanity image |
+| `helm/openg2p-nsr/` | A thin wrapper chart: pins `openg2p-registry` as a dependency and supplies the NSR values overlay, plus NSR's analytics (bulk sample, reporting views, the dashboard bundle the platform imports) |
+| `test/` | Repo checks: the pin lockstep and the enum values the sample generator and views use |
 
 The `openg2p-registry` base image tag (`RP_VERSION` in each Dockerfile) and the
 chart dependency version in `helm/openg2p-nsr/Chart.yaml` are **hardcoded and
@@ -34,6 +34,7 @@ helm install nsr ./helm/openg2p-nsr \
   --set global.registryHostname=nsr.example.org
 ```
 
-Set `registry.sanity.runE2e=true` to run the end-to-end sanity suite after install.
+The platform's sanity smoke checks run after every install and upgrade
+(`registry.sanity.enabled`).
 
 See the deployment & extension docs at [docs.openg2p.org](https://docs.openg2p.org).

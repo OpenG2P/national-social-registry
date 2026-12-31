@@ -49,18 +49,13 @@ jobs:
             "name": "db-seed",
             "repo": "openg2p/openg2p-nsr-db-seed",
             "dockerfile": "docker/db-seed/Dockerfile"
-          },
-          {
-            "name": "sanity-tests",
-            "repo": "openg2p/openg2p-nsr-sanity-tests",
-            "dockerfile": "docker/sanity-tests/Dockerfile"
           }
         ]
 
       chart-path: helm/openg2p-nsr
 
       chart-image-paths: |
-        [".registry.staffApi.image.tag",".registry.partnerApi.image.tag",".registry.celeryWorker.image.tag",".registry.celeryBeat.image.tag",".registry.dbSeed.image.tag",".registry.sanity.image.tag"]
+        [".registry.staffApi.image.tag",".registry.partnerApi.image.tag",".registry.celeryWorker.image.tag",".registry.celeryBeat.image.tag",".registry.dbSeed.image.tag"]
 
       chart-inherit-questions: '{"dependency":"openg2p-registry","alias":"registry"}'
 
